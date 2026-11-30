@@ -1,0 +1,18 @@
+plugins { id 'java' }
+repositories { mavenCentral() }
+def gdx = '1.14.2'
+configurations { natives }
+dependencies {
+    implementation "com.badlogicgames.gdx:gdx:$gdx"
+    implementation "com.badlogicgames.gdx:gdx-backend-headless:$gdx"
+    implementation "com.badlogicgames.gdx:gdx-freetype:$gdx"
+    implementation "com.badlogicgames.gdx-controllers:gdx-controllers-core:2.2.4"
+    implementation "org.json:json:20170516"
+    natives "com.badlogicgames.gdx:gdx-platform:$gdx:natives-desktop"
+    natives "com.badlogicgames.gdx:gdx-freetype-platform:$gdx:natives-desktop"
+}
+tasks.register('copyDeps', Copy) {
+    from configurations.runtimeClasspath
+    from configurations.natives
+    into "$buildDir/jars"
+}
