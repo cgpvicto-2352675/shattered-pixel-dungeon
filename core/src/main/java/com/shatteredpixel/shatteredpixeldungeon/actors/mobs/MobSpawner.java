@@ -75,10 +75,13 @@ public class MobSpawner extends Actor {
 
 			// Sewers
 			case 1: default:
-				//3x rat, 1x snake
+				//Mod: 2x rat, 1x snake, 1x plague rat, 1x sewer roach, 1x sticky ooze
 				return new ArrayList<>(Arrays.asList(
-						Rat.class, Rat.class, Rat.class,
-						Snake.class));
+						Rat.class, Rat.class,
+						Snake.class,
+						PlagueRat.class,
+						SewerRoach.class,
+						StickyOoze.class));
 			case 2:
 				//2x rat, 1x snake, 2x gnoll
 				return new ArrayList<>(Arrays.asList(Rat.class, Rat.class,

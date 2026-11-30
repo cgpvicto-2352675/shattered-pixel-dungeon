@@ -34,6 +34,9 @@ android {
         }
         release {
 
+            //Mod: sign with the standard debug key so GitHub can build an installable APK
+            signingConfig signingConfigs.debug
+
             //These lines enable R8, which is a code shrinker/optimizer/obfuscator.
             //This makes release APKs smaller and more efficient, but also makes debugging trickier
             //as the information produced in stack traces must be de-obfuscated.
@@ -43,8 +46,9 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
             dependencies {
-                releaseImplementation project(':services:updates:githubUpdates')
-                releaseImplementation project(':services:news:shatteredNews')
+                //Mod: no update checks / news, so the mod never offers to 'update' to the official game
+                releaseImplementation project(':services:updates:debugUpdates')
+                releaseImplementation project(':services:news:debugNews')
             }
         }
     }

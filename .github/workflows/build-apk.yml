@@ -1,0 +1,46 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :android:assembleRelease --stacktrace
+
+      - name: Rename APK
+        run: |
+          mkdir -p out
+          cp android/build/outputs/apk/release/*.apk out/SPD-Egouts.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SPD-Egouts-apk
+          path: out/SPD-Egouts.apk
+
+      # Publishes the APK as a release so it can be downloaded directly from a phone
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest out/SPD-Egouts.apk \
+            --title "SPD Égouts+ (dernière version)" \
+            --notes "APK compilé automatiquement depuis le commit ${GITHUB_SHA::7}. Télécharge SPD-Egouts.apk et ouvre-le sur ton téléphone pour l'installer."
