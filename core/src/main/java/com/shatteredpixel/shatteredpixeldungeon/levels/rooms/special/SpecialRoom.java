@@ -136,6 +136,11 @@ public abstract class SpecialRoom extends Room {
 			Dungeon.LimitedDrops.LAB_ROOM.count++;
 			floorSpecials.add(0, LaboratoryRoom.class);
 		}
+
+		//Mod: the roach nest always appears on floor 1
+		if (Dungeon.depth == 1){
+			floorSpecials.add(0, RoachNestRoom.class);
+		}
 	}
 	
 	private static void useType( Class<?extends Room> type ) {
@@ -162,6 +167,11 @@ public abstract class SpecialRoom extends Room {
 			useType( PitRoom.class );
 			return new PitRoom();
 			
+		} else if (floorSpecials.contains(RoachNestRoom.class)) {
+
+			useType(RoachNestRoom.class);
+			return new RoachNestRoom();
+
 		} else if (floorSpecials.contains(LaboratoryRoom.class)) {
 		
 			useType(LaboratoryRoom.class);

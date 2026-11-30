@@ -23,6 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
+import com.shatteredpixel.shatteredpixeldungeon.items.StickyGoo;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.StickyOozeSprite;
 import com.watabou.utils.Random;
 
@@ -38,6 +39,9 @@ public class StickyOoze extends Mob {
 
 		EXP = 2;
 		maxLvl = 6;
+
+		loot = StickyGoo.class;
+		lootChance = 0.4f;
 	}
 
 	@Override

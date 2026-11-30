@@ -28,6 +28,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.rogue.Shad
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.rogue.SmokeBomb;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Acidic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Albino;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollSlinger;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ShellCrab;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RoachKing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.PlagueRat;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SewerRoach;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.StickyOoze;
@@ -221,7 +224,7 @@ public enum Bestiary {
 
 	static {
 
-		REGIONAL.addEntities(Rat.class, Snake.class, PlagueRat.class, SewerRoach.class, StickyOoze.class, Gnoll.class, Swarm.class, Crab.class, Slime.class,
+		REGIONAL.addEntities(Rat.class, Snake.class, PlagueRat.class, SewerRoach.class, StickyOoze.class, GnollSlinger.class, ShellCrab.class, Gnoll.class, Swarm.class, Crab.class, Slime.class,
 				Skeleton.class, Thief.class, DM100.class, Guard.class, Necromancer.class,
 				Bat.class, Brute.class, Shaman.RedShaman.class, Shaman.BlueShaman.class, Shaman.PurpleShaman.class, Spinner.class, DM200.class,
 				Ghoul.class, Elemental.FireElemental.class, Elemental.FrostElemental.class, Elemental.ShockElemental.class, Warlock.class, Monk.class, Golem.class,
@@ -235,7 +238,7 @@ public enum Bestiary {
 
 		UNIVERSAL.addEntities(Wraith.class, Piranha.class, Mimic.class, GoldenMimic.class, EbonyMimic.class, Statue.class, GuardianTrap.Guardian.class, SentryRoom.Sentry.class);
 
-		RARE.addEntities(Albino.class, GnollExile.class, HermitCrab.class, CausticSlime.class,
+		RARE.addEntities(RoachKing.class, Albino.class, GnollExile.class, HermitCrab.class, CausticSlime.class,
 				Bandit.class, SpectralNecromancer.class,
 				ArmoredBrute.class, DM201.class,
 				Elemental.ChaosElemental.class, Senior.class,
@@ -276,6 +279,7 @@ public enum Bestiary {
 		classConversions.put(CorpseDust.DustWraith.class,       Wraith.class);
 
 		classConversions.put(Necromancer.NecroSkeleton.class,   Skeleton.class);
+		classConversions.put(RoachKing.Roachling.class,         SewerRoach.class); //Mod
 
 		classConversions.put(TenguDartTrap.class,               PoisonDartTrap.class);
 		classConversions.put(GnollRockfallTrap.class,           RockfallTrap.class);

@@ -83,23 +83,26 @@ public class MobSpawner extends Actor {
 						SewerRoach.class,
 						StickyOoze.class));
 			case 2:
-				//2x rat, 1x snake, 2x gnoll
+				//Mod: 2x rat, 1x snake, 2x gnoll, 1x gnoll slinger
 				return new ArrayList<>(Arrays.asList(Rat.class, Rat.class,
 						Snake.class,
-						Gnoll.class, Gnoll.class));
+						Gnoll.class, Gnoll.class,
+						GnollSlinger.class));
 			case 3:
 				//1x rat, 1x snake, 3x gnoll, 1x swarm, 1x crab
 				return new ArrayList<>(Arrays.asList(Rat.class,
 						Snake.class,
 						Gnoll.class, Gnoll.class, Gnoll.class,
 						Swarm.class,
-						Crab.class));
+						Crab.class,
+						GnollSlinger.class, ShellCrab.class)); //Mod
 			case 4: case 5:
 				//1x gnoll, 1x swarm, 2x crab, 2x slime
 				return new ArrayList<>(Arrays.asList(Gnoll.class,
 						Swarm.class,
 						Crab.class, Crab.class,
-						Slime.class, Slime.class));
+						Slime.class, Slime.class,
+						GnollSlinger.class, ShellCrab.class)); //Mod
 
 			// Prison
 			case 6:

@@ -284,6 +284,9 @@ public class Assets {
 		public static final String PLAGUE_RAT  = "sprites/plague_rat.png";
 		public static final String SEWER_ROACH = "sprites/sewer_roach.png";
 		public static final String STICKY_OOZE = "sprites/sticky_ooze.png";
+		public static final String GNOLL_SLINGER = "sprites/gnoll_slinger.png";
+		public static final String SHELL_CRAB  = "sprites/shell_crab.png";
+		public static final String ROACH_KING  = "sprites/roach_king.png";
 		public static final String BRUTE    = "sprites/brute.png";
 		public static final String SPINNER  = "sprites/spinner.png";
 		public static final String DM300    = "sprites/dm300.png";
