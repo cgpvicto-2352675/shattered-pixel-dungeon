@@ -23,6 +23,17 @@ android {
         targetSdkVersion appAndroidTargetSDK
     }
 
+    //Mod: fixed signing key committed to the repo, so every GitHub build can update the previous install.
+    //This key is public and only meant for this personal mod.
+    signingConfigs {
+        mod {
+            storeFile file('mod-release.keystore')
+            storePassword 'egoutsplus'
+            keyAlias 'egouts'
+            keyPassword 'egoutsplus'
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix ".indev"
@@ -34,8 +45,7 @@ android {
         }
         release {
 
-            //Mod: sign with the standard debug key so GitHub can build an installable APK
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.mod
 
             //These lines enable R8, which is a code shrinker/optimizer/obfuscator.
             //This makes release APKs smaller and more efficient, but also makes debugging trickier
